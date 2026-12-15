@@ -1,0 +1,9 @@
+{
+  "items": [
+    {"id": "L001", "type": "失物", "name": "校园卡", "location": "图书馆二楼", "date": "2026-12-10", "contact": "图书馆前台"},
+    {"id": "L002", "type": "失物", "name": "蓝牙耳机", "location": "三教 201", "date": "2026-12-11", "contact": "教学楼管理员"},
+    {"id": "L003", "type": "招领", "name": "黑色雨伞", "location": "二食堂", "date": "2026-12-12", "contact": "食堂服务台"},
+    {"id": "L004", "type": "失物", "name": "学生证", "location": "操场看台", "date": "2026-12-13", "contact": "体育部"},
+    {"id": "L005", "type": "招领", "name": "校园卡", "location": "一食堂", "date": "2026-12-14", "contact": "食堂服务台"}
+  ]
+}

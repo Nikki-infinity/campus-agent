@@ -1,0 +1,15 @@
+{
+  "rooms": [
+    {"building": "三教", "room": "201", "capacity": 60},
+    {"building": "三教", "room": "301", "capacity": 120},
+    {"building": "三教", "room": "302", "capacity": 60},
+    {"building": "四教", "room": "201", "capacity": 90},
+    {"building": "四教", "room": "202", "capacity": 90}
+  ],
+  "bookings": [
+    {"weekday": "周一", "sections": "5-6", "room": "三教 201"},
+    {"weekday": "周三", "sections": "1-2", "room": "三教 301"},
+    {"weekday": "周三", "sections": "5-6", "room": "四教 201"},
+    {"weekday": "周五", "sections": "1-2", "room": "三教 302"}
+  ]
+}

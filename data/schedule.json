@@ -1,0 +1,10 @@
+{
+  "courses": [
+    {"weekday": "周一", "sections": "1-2", "course": "高等数学", "room": "三教 201", "teacher": "张老师", "weeks": [1, 16]},
+    {"weekday": "周一", "sections": "3-4", "course": "大学物理", "room": "三教 105", "teacher": "李老师", "weeks": [1, 16]},
+    {"weekday": "周二", "sections": "1-2", "course": "数据结构", "room": "四教 302", "teacher": "王老师", "weeks": [1, 16]},
+    {"weekday": "周三", "sections": "5-6", "course": "计算机网络", "room": "四教 201", "teacher": "赵老师", "weeks": [1, 16]},
+    {"weekday": "周四", "sections": "3-4", "course": "操作系统", "room": "四教 105", "teacher": "陈老师", "weeks": [1, 16]},
+    {"weekday": "周五", "sections": "1-2", "course": "英语", "room": "三教 302", "teacher": "刘老师", "weeks": [1, 16]}
+  ]
+}

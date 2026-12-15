@@ -1,0 +1,39 @@
+{
+  "tickets": [
+    {
+      "ticket_id": "R20261215-001",
+      "location": "三教 201",
+      "description": "灯不亮",
+      "status": "待处理",
+      "created_at": "2026-12-15 19:58"
+    },
+    {
+      "ticket_id": "R20261215-002",
+      "location": "三教 201",
+      "description": "教室的灯不亮了，需要维修。",
+      "status": "待处理",
+      "created_at": "2026-12-15 19:59"
+    },
+    {
+      "ticket_id": "R20261215-003",
+      "location": "三教 201",
+      "description": "教室的灯不亮",
+      "status": "待处理",
+      "created_at": "2026-12-15 20:05"
+    },
+    {
+      "ticket_id": "R20261215-004",
+      "location": "图书馆",
+      "description": "空调故障，无法正常使用",
+      "status": "待处理",
+      "created_at": "2026-12-15 20:05"
+    },
+    {
+      "ticket_id": "R20261215-005",
+      "location": "三教 201",
+      "description": "灯不亮",
+      "status": "待处理",
+      "created_at": "2026-12-15 20:06"
+    }
+  ]
+}

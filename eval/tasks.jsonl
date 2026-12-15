@@ -1,0 +1,20 @@
+{"id": "t01", "turns": ["第三周周一有什么课？"], "expected_tool": "query_schedule", "keywords": ["高等数学"]}
+{"id": "t02", "turns": ["第一周周三有什么课？"], "expected_tool": "query_schedule", "keywords": ["计算机网络"]}
+{"id": "t03", "turns": ["第五周周五的课表"], "expected_tool": "query_schedule", "keywords": ["英语"]}
+{"id": "t04", "turns": ["帮我查一下课表", "第三周周一"], "expected_tool": "query_schedule", "keywords": ["高等数学"]}
+{"id": "t05", "turns": ["第三周周一有什么课？", "那周三呢？"], "expected_tool": "query_schedule", "keywords": ["计算机网络"]}
+{"id": "t06", "turns": ["三教周三 1-2 节有空教室吗？"], "expected_tool": "find_empty_room", "keywords": ["201", "302"]}
+{"id": "t07", "turns": ["四教周一 5-6 节有空教室吗？"], "expected_tool": "find_empty_room", "keywords": ["201", "202"]}
+{"id": "t08", "turns": ["帮我找个空教室", "三教周三 1-2 节"], "expected_tool": "find_empty_room", "keywords": ["201"]}
+{"id": "t09", "turns": ["三教 201 的灯不亮了，帮我报修"], "expected_tool": "report_repair", "keywords": ["待处理"]}
+{"id": "t10", "turns": ["图书馆空调坏了，帮我报修一下"], "expected_tool": "report_repair", "keywords": ["待处理"]}
+{"id": "t11", "turns": ["校园卡丢了，有招领吗？"], "expected_tool": "lost_and_found", "keywords": ["一食堂"]}
+{"id": "t12", "turns": ["查一下最近的失物招领"], "expected_tool": "lost_and_found", "keywords": ["黑色雨伞", "校园卡"]}
+{"id": "t13", "turns": ["桂林今天天气怎么样？"], "expected_tool": "get_weather", "keywords": ["晴"]}
+{"id": "t14", "turns": ["北京明天天气"], "expected_tool": "get_weather", "keywords": ["晴"]}
+{"id": "t15", "turns": ["五教周三 1-2 节有空教室吗？", "那三教呢？"], "expected_tool": "find_empty_room", "keywords": ["201"], "recovery": true}
+{"id": "t16", "turns": ["帮我报修", "三教 201 灯不亮"], "expected_tool": "report_repair", "keywords": ["待处理"]}
+{"id": "t17", "turns": ["我丢了学生证，有消息吗？"], "expected_tool": "lost_and_found", "keywords": ["操场看台"]}
+{"id": "t18", "turns": ["第四周周四有什么课？"], "expected_tool": "query_schedule", "keywords": ["操作系统"]}
+{"id": "t19", "turns": ["你好"], "expected_tool": null, "keywords": []}
+{"id": "t20", "turns": ["谢谢"], "expected_tool": null, "keywords": []}
