@@ -37,7 +37,7 @@
 | `find_empty_room` | `building`, `weekday`, `start`, `end`, `start`/`end` 为节次 | 空闲教室列表 | `data/rooms.json` |
 | `report_repair` | `location`, `description` | 工单号 + 状态 | `data/repairs.json` |
 | `lost_and_found` | `keyword`(可选), `kind`(失物/招领，可选) | 物品列表 | `data/lostfound.json` |
-| `get_weather` | `city`, `date`(可选) | 天气（**示例数据**） | 尚未接公开 API |
+| `get_weather` | `city`, `date`(可选；支持"今天/明天/后天"或 YYYY-MM-DD) | 当前天气 + 未来 3 天预报 | wttr.in 公开 API（免 key） |
 
 ## 接口
 
@@ -111,7 +111,7 @@ campus-agent/
 
 ## 已知限制
 
-- **天气是示例数据**，未接公开 API
+- 天气数据来自 wttr.in 公开 API（免 key），网络不通时返回 error；天气描述做了常见中英对照
 - **重试不区分错误类型**：参数错（如"五教不存在"）也会重试 2 次，属于确定性错误，本不该重试
 - 会话历史只存问答文本，**不保留上一轮工具结果**；跨轮引用详细数据可能不准
 - 评测集自建、偏容易，判分用关键词
@@ -124,5 +124,5 @@ campus-agent/
 - [x] 失败重试 + 调用链日志
 - [x] FastAPI 3 接口 + 网页界面
 - [x] 20 条评测 + 4 指标
-- [ ] 接真实天气 API
+- [x] 接真实天气 API（wttr.in）
 - [ ] 接入微信小程序（复用项目三的界面）

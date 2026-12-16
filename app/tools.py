@@ -81,12 +81,73 @@ def lost_and_found(keyword: str = "", kind: str = "") -> dict:
     return {"count": len(items), "items": items}
 
 
+WEATHER_ZH = {
+    "Sunny": "晴", "Clear": "晴", "Partly Cloudy": "多云", "Partly cloudy": "多云",
+    "Cloudy": "多云", "Overcast": "阴", "Mist": "薄雾", "Fog": "雾", "Freezing fog": "冻雾",
+    "Smoky haze": "霾", "Haze": "霾", "Patchy rain possible": "局部有雨",
+    "Patchy rain nearby": "局部有雨", "Light drizzle": "毛毛雨", "Light rain": "小雨",
+    "Light rain shower": "阵雨", "Moderate rain": "中雨", "Heavy rain": "大雨",
+    "Light snow": "小雪", "Moderate snow": "中雪", "Heavy snow": "大雪",
+    "Thundery outbreaks possible": "可能有雷雨", "Thundery outbreaks in nearby": "附近有雷雨",
+}
+
+
+def _zh(desc: str) -> str:
+    return WEATHER_ZH.get(desc, desc)
+
+
 def get_weather(city: str, date: str = "") -> dict:
-    """查天气（示例数据；真实版本接公开天气 API）。"""
-    return {
-        "city": city,
-        "date": date or datetime.now().strftime("%Y-%m-%d"),
-        "weather": "晴",
-        "temperature": "12~20℃",
-        "note": "示例数据，尚未接入天气 API",
+    """查天气（数据来自公开 API wttr.in，免 key）。
+
+    date 支持：留空=当前天气；'今天'/'明天'/'后天' 或 'YYYY-MM-DD'。
+    """
+    import json
+    import urllib.parse
+    import urllib.request
+    from datetime import date as _date, timedelta
+
+    today = _date.today()
+    aliases = {"今天": today, "明天": today + timedelta(days=1), "后天": today + timedelta(days=2)}
+    target = aliases.get(date)
+    if target is None and date:
+        try:
+            target = _date.fromisoformat(date)
+        except ValueError:
+            target = None
+
+    url = "https://wttr.in/" + urllib.parse.quote(city) + "?format=j1&lang=zh"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "campus-agent/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8", "ignore"))
+    except Exception as e:
+        return {"error": f"天气服务暂时不可用：{e}"}
+
+    cur = data["current_condition"][0]
+    current = {
+        "weather": _zh(cur.get("lang_zh", [{}])[0].get("value", cur["weatherDesc"][0]["value"])),
+        "temperature": f"{cur['temp_C']}℃",
+        "humidity": f"{cur['humidity']}%",
     }
+
+    forecast = []
+    for d in data.get("weather", []):
+        noon = d["hourly"][4] if len(d.get("hourly", [])) > 4 else {}
+        forecast.append({
+            "date": d["date"],
+            "weather": _zh(noon.get("lang_zh", [{}])[0].get("value", "")),
+            "min": f"{d['mintempC']}℃",
+            "max": f"{d['maxtempC']}℃",
+        })
+
+    result = {"city": city, "source": "wttr.in", "current": current, "forecast": forecast}
+
+    if target is not None:
+        for f in forecast:
+            if f["date"] == target.isoformat():
+                result.update({"date": f["date"], "weather": f["weather"],
+                               "temperature": f"{f['min']}~{f['max']}"})
+                return result
+        result["note"] = f"预报里没有 {target.isoformat()}（只提供未来 3 天）"
+
+    return result
