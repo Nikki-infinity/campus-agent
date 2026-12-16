@@ -65,6 +65,21 @@
 > ⚠️ **评测口径说明**：评测集为自建、偏容易；判分基于关键词包含（不是人工或模型判分）；
 > 失败恢复场景只有 1 条样本。结果仅供参考，不代表通用能力。
 
+## 压测（k6）
+
+脚本：`tests/load/agent_chat.js`（`/api/agent/chat`，20 VU × 5 轮，每个 VU 固定 `session_id`）。
+完整报告与原始 JSON：**[docs/load/REPORT.md](docs/load/REPORT.md)**、`docs/load/*.json`。
+
+| 场景 | 请求数 | QPS | P95 | P99 | 失败 | 429 |
+|---|---|---|---|---|---|---|
+| mock 20 VU × 5 轮 | 100 | 62.4 | 474.2ms | 628.6ms | 0 | 0 |
+| 真实 LLM 20 VU × 5 轮 | 100 | 21.5 | 1711.0ms | 2289.3ms | 0 | 0 |
+
+- mock：`LLM_MOCK=1`（不调 DeepSeek、不调工具；仍读写 `sessions.json`，有锁 + 原子写）
+- 真实 LLM 小样本：prompt 134,007 + completion 1,800 tokens，按官网价估算 ≈ $0.021
+- 环境：本机单 worker uvicorn（Ryzen 7 8845HS / 31GB / Win11），**未压 Back4App 免费实例**
+- **局限**：单机单 worker、mock 跳过工具调用、样本仅 100 请求
+
 ## 快速开始
 
 ```powershell
