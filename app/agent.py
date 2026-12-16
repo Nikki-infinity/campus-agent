@@ -87,12 +87,21 @@ def run(session_id: str, question: str) -> dict:
             ]
             sessions[session_id] = history
             _save_sessions(sessions)
-        return {"answer": MOCK_ANSWER, "steps": [], "tokens": 0, "rounds": 1}
+        return {
+            "answer": MOCK_ANSWER,
+            "steps": [],
+            "tokens": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "rounds": 1,
+        }
 
     messages = list(history) + [{"role": "user", "content": question}]
 
     steps: list[dict] = []
     tokens = 0
+    prompt_tokens = 0
+    completion_tokens = 0
     answer = ""
     rounds = 0
 
@@ -104,6 +113,8 @@ def run(session_id: str, question: str) -> dict:
             temperature=0,
         )
         tokens += resp.usage.total_tokens if resp.usage else 0
+        prompt_tokens += resp.usage.prompt_tokens if resp.usage else 0
+        completion_tokens += resp.usage.completion_tokens if resp.usage else 0
         msg = resp.choices[0].message
 
         if not msg.tool_calls:
@@ -169,4 +180,11 @@ def run(session_id: str, question: str) -> dict:
         "tokens": tokens,
     })
 
-    return {"answer": answer, "steps": steps, "tokens": tokens, "rounds": rounds}
+    return {
+        "answer": answer,
+        "steps": steps,
+        "tokens": tokens,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "rounds": rounds,
+    }

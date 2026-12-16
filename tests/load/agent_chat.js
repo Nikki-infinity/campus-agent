@@ -27,6 +27,8 @@ const MESSAGES = [
 
 const http429 = new Counter('http_429');
 const tokensTotal = new Counter('tokens_total');
+const promptTokens = new Counter('prompt_tokens');
+const completionTokens = new Counter('completion_tokens');
 const agentDuration = new Trend('agent_chat_duration_ms', true);
 
 export const options = {
@@ -60,16 +62,26 @@ export default function () {
 	);
 
 	agentDuration.add(res.timings.duration);
-	if (res.status === 429) http429.add(1);
+	http429.add(res.status === 429 ? 1 : 0);
 
 	let hasAnswer = false;
+	let tokens = 0;
+	let promptT = 0;
+	let completionT = 0;
 	try {
 		const data = res.json();
 		hasAnswer = !!(data && data.answer);
-		if (data && data.tokens) tokensTotal.add(data.tokens);
+		if (data) {
+			tokens = data.tokens || 0;
+			promptT = data.prompt_tokens || 0;
+			completionT = data.completion_tokens || 0;
+		}
 	} catch (e) {
 		hasAnswer = false;
 	}
+	tokensTotal.add(tokens);
+	promptTokens.add(promptT);
+	completionTokens.add(completionT);
 
 	check(res, {
 		'agent 返回 200': (r) => r.status === 200,
