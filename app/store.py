@@ -11,6 +11,8 @@ def load(name: str) -> dict:
 
 
 def save(name: str, obj: dict) -> None:
-    (DATA_DIR / name).write_text(
-        json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    """先写临时文件再替换：并发时不会读到写了一半的 JSON。"""
+    path = DATA_DIR / name
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)

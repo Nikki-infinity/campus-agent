@@ -2,6 +2,7 @@
 
 import json
 import os
+import threading
 import time
 
 from dotenv import load_dotenv
@@ -12,6 +13,10 @@ from app.schemas import TOOLS
 from app.store import load, save
 
 load_dotenv()
+
+# 压测用 mock 开关（默认关闭，生产行为不变）
+MOCK_LLM = os.getenv("LLM_MOCK", "0") == "1"
+MOCK_ANSWER = "这是压测模拟回答：已收到你的请求（LLM_MOCK=1）。"
 
 client = OpenAI(
     api_key=os.getenv("DEEPSEEK_API_KEY", "").strip(),
@@ -29,17 +34,20 @@ FUNCS = {
 SESSIONS_FILE = "sessions.json"
 MAX_ROUNDS = 6
 MAX_TOOL_RETRY = 2  # 工具失败后最多再试 2 次
+_LOCK = threading.RLock()  # 并发请求读写同一个 sessions.json 时防写坏
 
 
 def _sessions() -> dict:
-    try:
-        return load(SESSIONS_FILE).get("sessions", {})
-    except FileNotFoundError:
-        return {}
+    with _LOCK:
+        try:
+            return load(SESSIONS_FILE).get("sessions", {})
+        except FileNotFoundError:
+            return {}
 
 
 def _save_sessions(sessions: dict) -> None:
-    save(SESSIONS_FILE, {"sessions": sessions})
+    with _LOCK:
+        save(SESSIONS_FILE, {"sessions": sessions})
 
 
 def _call_tool(name: str, args: dict) -> tuple[dict, int]:
@@ -68,6 +76,18 @@ def run(session_id: str, question: str) -> dict:
     sessions = _sessions()
     history = sessions.get(session_id, [])
     turn = len(history) // 2 + 1
+
+    if MOCK_LLM:
+        with _LOCK:
+            sessions = _sessions()
+            history = sessions.get(session_id, [])
+            history = history + [
+                {"role": "user", "content": question},
+                {"role": "assistant", "content": MOCK_ANSWER},
+            ]
+            sessions[session_id] = history
+            _save_sessions(sessions)
+        return {"answer": MOCK_ANSWER, "steps": [], "tokens": 0, "rounds": 1}
 
     messages = list(history) + [{"role": "user", "content": question}]
 
