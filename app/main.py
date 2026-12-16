@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -17,6 +18,15 @@ logging.basicConfig(
 logger = logging.getLogger("campus_agent")
 
 app = FastAPI(title="Campus Agent API", version="0.1.0")
+
+# 允许 H5（另一个域名）跨域调用。
+# 演示项目无鉴权，直接放开；正式项目要按域名白名单配置。
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
